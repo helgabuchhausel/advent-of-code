@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Advent of code 2021 </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Blank</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-button expand="block" color="success" [routerLink]="['/first']"> 1. Sonar Sweep </ion-button>
+
+  <ion-button expand="block" color="success" [routerLink]="['/second']">
+    2.  Dive!
+  </ion-button>
+
+  <ion-button expand="block" color="success" [routerLink]="['/third']">
+    3. Binary Diagnostic
+  </ion-button>
+
+  <ion-button expand="block" color="success" [class.button-disabled]="true" [routerLink]="['/fourth']">
+    4.
+  </ion-button>
+
+  <ion-button expand="block" color="success" [class.button-disabled]="true" [routerLink]="['/fifth']">
+    5.
+  </ion-button>
+</ion-content>
