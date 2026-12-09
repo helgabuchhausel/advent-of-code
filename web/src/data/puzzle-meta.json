@@ -1,0 +1,360 @@
+{
+  "2025-1": {
+    "title": "Safe Dial Password Decoder",
+    "summary": "Simulates a 0–99 circular safe dial following left and right rotation instructions, counting both exact zero stops and every mid-turn zero crossing.",
+    "approach": "Tracks dial position with modular arithmetic and counts full-circle wraps per step for O(N) runtime.",
+    "category": "Simulation",
+    "sampleInput": "L68\nL30\nR48\nL5\nR60\nL55\nL1\nL99\nR14\nL82",
+    "visualizer": "safe-dial"
+  },
+  "2025-2": {
+    "title": "Gift Shop ID Pattern Scanner",
+    "summary": "Scans numeric ID ranges to flag invalid codes built entirely from repeating digit sequences (like 123123 or 555).",
+    "approach": "Uses anchored backreference regular expressions across expanded ID ranges to sum matching patterns.",
+    "category": "Text & Parsing",
+    "sampleInput": "11-22,95-115,998-1012,1188511880-1188511890,222220-222224"
+  },
+  "2025-3": {
+    "title": "Battery Bank Voltage Maximizer",
+    "summary": "Selects the highest-value ordered digit combinations from multi-digit battery banks without rearranging digits.",
+    "approach": "Scans greedily for the largest valid leading digit before each remaining slice to build the optimal number.",
+    "category": "Logic & Math",
+    "sampleInput": "987654321111111\n811111111111119\n234234234234278\n818181911112111"
+  },
+  "2025-4": {
+    "title": "Warehouse Paper Roll Access",
+    "summary": "Identifies paper rolls on a factory floor grid that forklifts can safely reach because fewer than four neighboring slots are occupied.",
+    "approach": "Evaluates 8-directional neighbor counts over a 2D character grid.",
+    "category": "Grids & Maps",
+    "sampleInput": "..@@.@@@@.\n@@@.@.@.@@\n@@@@@.@.@@\n@.@@@@..@.\n@@.@@@@.@@\n.@@@@@@@.@\n.@.@.@.@@@\n@.@@@.@@@@\n.@@@@@@@@.\n@.@.@@@.@."
+  },
+  "2025-5": {
+    "title": "Cafeteria Inventory Range Merger",
+    "summary": "Checks which ingredient IDs fall inside fresh-produce intervals and merges overlapping ID ranges.",
+    "approach": "Sorts numeric intervals and merges adjacent or overlapping bounds before membership checks.",
+    "category": "Data Structures",
+    "sampleInput": "3-5\n10-14\n16-20\n12-18\n\n1\n5\n8\n11\n17\n32"
+  },
+  "2025-6": {
+    "title": "Columnar Math Worksheet Solver",
+    "summary": "Reads vertical columns of numbers and applies the arithmetic operator listed at the bottom of each column.",
+    "approach": "Maps operator symbols to Python functions and reduces each column in a single pass.",
+    "category": "Text & Parsing",
+    "sampleInput": "123 328  51 64 \n 45 64  387 23 \n  6 98  215 314\n*   +   *   +  "
+  },
+  "2025-7": {
+    "title": "Quantum Beam Splitter Trace",
+    "summary": "Tracks a beam falling through a grid of splitters, counting how many times the beam branches left and right.",
+    "approach": "Propagates active column indices row-by-row using sets to deduplicate overlapping beam paths.",
+    "category": "Grids & Maps",
+    "sampleInput": ".......S.......\n...............\n.......^.......\n...............\n......^.^......\n...............\n.....^.^.^....."
+  },
+  "2025-8": {
+    "title": "3D Junction Coordinate Parser",
+    "summary": "Parses 3D spatial junction coordinates from telemetry lines in preparation for distance clustering.",
+    "approach": "Validates and unpacks comma-separated X/Y/Z coordinate tuples line by line.",
+    "category": "Text & Parsing",
+    "sampleInput": "162,817,812\n57,618,57\n906,360,560\n592,479,940"
+  },
+  "2025-9": {
+    "title": "Theater Tile Rectangle Finder",
+    "summary": "Finds the largest rectangular area that can be spanned between any two highlighted tile coordinates on a floor map.",
+    "approach": "Computes inclusive bounding areas across all coordinate pairs using combinatorial pairing.",
+    "category": "Logic & Math",
+    "sampleInput": "7,1\n11,1\n11,7\n9,7\n9,5\n2,5\n2,3\n7,3"
+  },
+  "2025-10": {
+    "title": "Factory Machine Grid (Template)",
+    "summary": "Starter grid-loading scaffold reserved for Day 10.",
+    "approach": "Parses non-empty input lines into a 2D character matrix.",
+    "category": "Grids & Maps",
+    "sampleInput": "#.#\n.#."
+  },
+  "2025-11": {
+    "title": "Reactor Wiring Grid (Template)",
+    "summary": "Starter grid-loading scaffold reserved for Day 11.",
+    "approach": "Parses non-empty input lines into a 2D character matrix.",
+    "category": "Grids & Maps",
+    "sampleInput": "aaa: bbb\nbbb: out"
+  },
+  "2025-12": {
+    "title": "Gift Packing Grid (Template)",
+    "summary": "Starter grid-loading scaffold reserved for Day 12.",
+    "approach": "Parses non-empty input lines into a 2D character matrix.",
+    "category": "Grids & Maps",
+    "sampleInput": "###\n#.#"
+  },
+  "2024-1": {
+    "title": "Location List Reconciliation",
+    "summary": "Pairs up two unsorted lists of historical location IDs from smallest to largest to measure total discrepancy and frequency similarity.",
+    "approach": "Sorts both columns for pairwise delta summation, then uses a hash-map frequency counter.",
+    "category": "Data Structures",
+    "sampleInput": "3   4\n4   3\n2   5\n1   3\n3   9\n3   3"
+  },
+  "2024-2": {
+    "title": "Reactor Safety Report Auditor",
+    "summary": "Verifies whether sensor readings trend steadily without sudden jumps, including a tolerance check allowing one bad reading to be removed.",
+    "approach": "Checks adjacent deltas against monotonic bounds and tests single-element removal on failed rows.",
+    "category": "Logic & Math",
+    "sampleInput": "7 6 4 2 1\n1 2 7 8 9\n9 7 6 2 1\n1 3 2 4 5\n8 6 4 4 1\n1 3 6 7 9"
+  },
+  "2024-3": {
+    "title": "Corrupted Memory Multiplier",
+    "summary": "Extracts valid multiplication instructions from noisy text logs while respecting enable/disable control switches.",
+    "approach": "Scans text with regex capture groups for mul(x,y), do(), and don't() tokens in stream order.",
+    "category": "Text & Parsing",
+    "sampleInput": "xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))"
+  },
+  "2024-4": {
+    "title": "Eight-Direction Word Search",
+    "summary": "Searches a letter grid horizontally, vertically, and diagonally in all eight directions to locate target words.",
+    "approach": "Iterates 8 direction vectors around candidate start cells with boundary checking.",
+    "category": "Grids & Maps",
+    "sampleInput": "MMMSXXMASM\nMSAMXMSMSA\nAMXSXMAAMM\nMSAMASMSMX\nXMASAMXAMM\nXXAMMXXAMA\nSMSMSASXSS\nSAXAMASAAA\nMAMMMXMMMM\nMXMXAXMASX"
+  },
+  "2022-1": {
+    "title": "Expedition Calorie Ledger",
+    "summary": "Groups snack calorie entries per traveler and finds both the single highest total and the combined top three.",
+    "approach": "Accumulates blank-line-delimited blocks and sorts group totals.",
+    "category": "Data Structures",
+    "sampleInput": "1000\n2000\n3000\n\n4000\n\n5000\n6000\n\n7000\n8000\n9000\n\n10000\n"
+  },
+  "2022-2": {
+    "title": "Encrypted Strategy Tournament",
+    "summary": "Scores a multi-round Rock-Paper-Scissors tournament under two interpretations of an encrypted playbook.",
+    "approach": "Evaluates win/draw/loss lookup rules and shape bonuses across round pairs.",
+    "category": "Simulation",
+    "sampleInput": "A Y\nB X\nC Z"
+  },
+  "2022-3": {
+    "title": "Supply Rucksack Deduplicator",
+    "summary": "Finds misplaced shared items between backpack compartments and common badges shared across groups of three.",
+    "approach": "Uses set intersections on string halves and 3-line batches mapped to priority scores.",
+    "category": "Data Structures",
+    "sampleInput": "vJrwpWtwJgWrhcsFMMfFFhFp\njqHRNqRjqzjGDLGLrsFMfFZSrLrFZsSL\nPmmdzqPrVvPwwTWBwg\nwMqvLMZHhHMvwLHjbvcjnnSBnvTQFn\nttgJtRGJQctTZtZT\nCrZsJsPPZsGzwwsLwLmpwMDw"
+  },
+  "2022-4": {
+    "title": "Cleanup Sector Overlap Audit",
+    "summary": "Checks paired work-zone intervals to find completely redundant assignments as well as any partial overlaps.",
+    "approach": "Compares numeric range endpoints for containment and intersection.",
+    "category": "Logic & Math",
+    "sampleInput": "2-4,6-8\n2-3,4-5\n5-7,7-9\n2-8,3-7\n6-6,4-6\n2-6,4-8"
+  },
+  "2022-5": {
+    "title": "Cargo Crane Stack Simulator",
+    "summary": "Parses an ASCII drawing of stacked cargo crates and executes crane move instructions one-by-one or in bulk.",
+    "approach": "Transposes column text into LIFO stacks and replays parsed move commands.",
+    "category": "Simulation",
+    "sampleInput": "    [D]    \n[N] [C]    \n[Z] [M] [P]\n 1   2   3 \n\nmove 1 from 2 to 1\nmove 3 from 1 to 3\nmove 2 from 2 to 1\nmove 1 from 1 to 2"
+  },
+  "2022-6": {
+    "title": "Radio Signal Sync Detector",
+    "summary": "Locates the first position in a continuous character stream where 4 or 14 consecutive characters are all unique.",
+    "approach": "Slides a fixed-width window over the stream checking set cardinality.",
+    "category": "Text & Parsing",
+    "sampleInput": "mjqjpqmgbljsphdztnvjfqwrcgsmlb"
+  },
+  "2022-7": {
+    "title": "Filesystem Cleanup Analyzer",
+    "summary": "Reconstructs a nested folder tree from terminal logs to find small folders and the smallest folder freeing enough disk space.",
+    "approach": "Builds a nested dictionary tree from cd/ls logs and recursively aggregates directory sizes.",
+    "category": "Data Structures",
+    "sampleInput": "$ cd /\n$ ls\ndir a\n14848514 b.txt\n8504156 c.dat\ndir d\n$ cd a\n$ ls\ndir e\n29116 f\n2557 g\n62596 h.lst\n$ cd e\n$ ls\n584 i\n$ cd ..\n$ cd ..\n$ cd d\n$ ls\n4060174 j\n8033020 d.log\n5626152 d.ext\n7214296 k"
+  },
+  "2022-8": {
+    "title": "Forest Canopy Visibility Map",
+    "summary": "Measures which trees in a height grid are visible from outside the forest and calculates line-of-sight scenic scores.",
+    "approach": "Slices directional sightlines along rows and columns for every grid coordinate.",
+    "category": "Grids & Maps",
+    "sampleInput": "30373\n25512\n65332\n33549\n35390"
+  },
+  "2022-9": {
+    "title": "Rope Bridge Motion Physics",
+    "summary": "Simulates a multi-knot rope pulled across a 2D plane and counts every unique grid tile visited by the tail knot.",
+    "approach": "Models knot vectors with NumPy arrays and applies step-by-step tension rules.",
+    "category": "Simulation",
+    "sampleInput": "R 4\nU 4\nL 3\nD 1\nR 4\nD 1\nL 5\nR 2"
+  },
+  "2022-10": {
+    "title": "CRT Display Signal Cycle Counter",
+    "summary": "Executes assembly-style noop and addx instructions to measure CPU register signal strength at regular clock intervals.",
+    "approach": "Tracks cycle counters and register state across instruction durations.",
+    "category": "Simulation",
+    "sampleInput": "addx 15\naddx -11\naddx 6\naddx -3\naddx 5\naddx -1\naddx -8\naddx 13\naddx 4\nnoop\naddx -1\naddx 5"
+  },
+  "2022-11": {
+    "title": "Monkey Keep-Away (Template)",
+    "summary": "Starter line-reading scaffold reserved for Day 11.",
+    "approach": "Reads and strips non-empty input lines.",
+    "category": "Simulation",
+    "sampleInput": "Monkey 0:"
+  },
+  "2022-12": {
+    "title": "Hill Climbing Path (Template)",
+    "summary": "Starter line-reading scaffold reserved for Day 12.",
+    "approach": "Reads and strips non-empty input lines.",
+    "category": "Grids & Maps",
+    "sampleInput": "Sabqponm"
+  },
+  "2022-13": {
+    "title": "Distress Signal Ordering (Template)",
+    "summary": "Starter line-reading scaffold reserved for Day 13.",
+    "approach": "Reads and strips non-empty input lines.",
+    "category": "Data Structures",
+    "sampleInput": "[1,1,3,1,1]"
+  },
+  "2022-14": {
+    "title": "Falling Sand Reservoir (Template)",
+    "summary": "Starter line-reading scaffold reserved for Day 14.",
+    "approach": "Reads and strips non-empty input lines.",
+    "category": "Grids & Maps",
+    "sampleInput": "498,4 -> 498,6"
+  },
+  "2022-15": {
+    "title": "Beacon Exclusion Zone (Template)",
+    "summary": "Starter line-reading scaffold reserved for Day 15.",
+    "approach": "Reads and strips non-empty input lines.",
+    "category": "Grids & Maps",
+    "sampleInput": "Sensor at x=2, y=18"
+  },
+  "2022-16": {
+    "title": "Volcano Valve Network (Template)",
+    "summary": "Starter line-reading scaffold reserved for Day 16.",
+    "approach": "Reads and strips non-empty input lines.",
+    "category": "Simulation",
+    "sampleInput": "Valve AA has flow rate=0"
+  },
+  "2021-1": {
+    "title": "Sonar Depth Increase Counter",
+    "summary": "Analyzes underwater sonar depth measurements to count how often the seafloor drops deeper, both individually and over rolling windows.",
+    "approach": "Angular/Ionic service splits numeric readings and compares adjacent values and 3-reading sums.",
+    "category": "Logic & Math",
+    "sampleInput": "199\n200\n208\n210\n200\n207\n240\n269\n260\n263"
+  },
+  "2021-2": {
+    "title": "Submarine Course & Aim Tracker",
+    "summary": "Calculates final submarine horizontal position and depth from forward, up, and down steering commands.",
+    "approach": "Angular component processes command strings sequentially with simple and aim-adjusted depth math.",
+    "category": "Simulation",
+    "sampleInput": "forward 5\ndown 5\nforward 8\nup 3\ndown 8\nforward 2"
+  },
+  "2021-3": {
+    "title": "Binary Diagnostic Power Reader",
+    "summary": "Decodes diagnostic bitstreams by computing most-common and least-common bits per column to measure power consumption.",
+    "approach": "Counts 1s and 0s per bit column in TypeScript and multiplies binary gamma and epsilon rates.",
+    "category": "Logic & Math",
+    "sampleInput": "00100\n11110\n10110\n10111\n10101"
+  },
+  "2021-4": {
+    "title": "Giant Squid Bingo (Template)",
+    "summary": "Angular component scaffold reserved for Day 4.",
+    "approach": "Ionic/Angular page template.",
+    "category": "Grids & Maps",
+    "sampleInput": ""
+  },
+  "2021-5": {
+    "title": "Hydrothermal Vents (Template)",
+    "summary": "Angular component scaffold reserved for Day 5.",
+    "approach": "Ionic/Angular page template.",
+    "category": "Grids & Maps",
+    "sampleInput": ""
+  },
+  "2021-6": {
+    "title": "Lanternfish Population (Template)",
+    "summary": "Angular component scaffold reserved for Day 6.",
+    "approach": "Ionic/Angular page template.",
+    "category": "Simulation",
+    "sampleInput": ""
+  },
+  "2021-7": {
+    "title": "Crab Submarine Alignment (Template)",
+    "summary": "Angular component scaffold reserved for Day 7.",
+    "approach": "Ionic/Angular page template.",
+    "category": "Logic & Math",
+    "sampleInput": ""
+  },
+  "2021-8": {
+    "title": "Seven-Segment Display (Template)",
+    "summary": "Angular component scaffold reserved for Day 8.",
+    "approach": "Ionic/Angular page template.",
+    "category": "Text & Parsing",
+    "sampleInput": ""
+  },
+  "2021-9": {
+    "title": "Smoke Basin Low Points (Template)",
+    "summary": "Angular component scaffold reserved for Day 9.",
+    "approach": "Ionic/Angular page template.",
+    "category": "Grids & Maps",
+    "sampleInput": ""
+  },
+  "2021-10": {
+    "title": "Syntax Bracket Scoring (Template)",
+    "summary": "Angular component scaffold reserved for Day 10.",
+    "approach": "Ionic/Angular page template.",
+    "category": "Text & Parsing",
+    "sampleInput": ""
+  },
+  "2020-1": {
+    "title": "Expense Report Sum Matcher",
+    "summary": "Finds pairs and triplets of expense figures that add up to 2020 and multiplies them together to verify an accounting ledger.",
+    "approach": "Searches combinations of integer entries matching the 2020 target sum.",
+    "category": "Logic & Math",
+    "sampleInput": "1721\n979\n366\n299\n675\n1456"
+  },
+  "2020-2": {
+    "title": "Password Policy Validator",
+    "summary": "Audits a database of passwords against two policy rules: character frequency bounds and exact index positions.",
+    "approach": "Parses constraint lines with regex and validates each password in an object wrapper.",
+    "category": "Text & Parsing",
+    "sampleInput": "1-3 a: abcde\n1-3 b: cdefg\n2-9 c: ccccccccc"
+  },
+  "2020-3": {
+    "title": "Toboggan Slope Tree Counter",
+    "summary": "Simulates sliding down a repeating hillside map at various angles and counts tree collisions along each trajectory.",
+    "approach": "Steps down a 2D map using modulo width wrapping to model infinite horizontal tiling.",
+    "category": "Grids & Maps",
+    "sampleInput": "..##.......\n#...#...#..\n.#....#..#.\n..#.#...#.#\n.#...##..#.\n..#.##.....\n.#.#.#....#\n.#........#\n#.##...#...\n#...##....#\n.#..#...#.#"
+  },
+  "2020-4": {
+    "title": "Batch Passport Field Auditor",
+    "summary": "Validates batch travel records for required identity fields and strict formatting rules like height, eye color, and year ranges.",
+    "approach": "Splits blank-line-delimited records and validates each attribute using compiled regex patterns.",
+    "category": "Text & Parsing",
+    "sampleInput": "ecl:gry pid:860033327 eyr:2020 hcl:#fffffd\nbyr:1937 iyr:2017 cid:147 hgt:183cm\n\niyr:2013 ecl:amb cid:350 eyr:2023 pid:028048884\nhcl:#cfa07d byr:1929"
+  },
+  "2020-5": {
+    "title": "Binary Boarding Seat Finder",
+    "summary": "Translates airline seat codes (F/B/L/R) into binary seat IDs to locate the highest seat and a missing empty seat.",
+    "approach": "Replaces space-partitioning letters with binary bits and scans sorted IDs for a gap.",
+    "category": "Logic & Math",
+    "sampleInput": "FBFBBFFRLR\nBFFFBBFRRR\nFFFBBBFRRR\nBBFFBBFRLL"
+  },
+  "2020-6": {
+    "title": "Group Survey Consensus",
+    "summary": "Tallies customs survey answers across travel groups—counting questions answered by anyone or unanimously by everyone.",
+    "approach": "Deduplicates per-group responses and compares letter frequencies against group size.",
+    "category": "Data Structures",
+    "sampleInput": "abc\n\na\nb\nc\n\nab\nac\n\na\na\na\na\n\nb"
+  },
+  "2020-7": {
+    "title": "Nested Luggage Rule Tracer",
+    "summary": "Parses color-coded luggage containment rules to trace which outer bags can hold a shiny gold bag.",
+    "approach": "Splits containment sentences with regex and expands matching color rules iteratively.",
+    "category": "Text & Parsing",
+    "sampleInput": "light red bags contain 1 bright white bag, 2 muted yellow bags.\ndark orange bags contain 3 bright white bags, 4 muted yellow bags.\nbright white bags contain 1 shiny gold bag.\nmuted yellow bags contain 2 shiny gold bags, 9 faded blue bags.\nshiny gold bags contain 1 dark olive bag, 2 vibrant plum bags."
+  },
+  "2020-8": {
+    "title": "Handheld Boot Loop Debugger",
+    "summary": "Runs a miniature assembly program to detect infinite loops and inspect the accumulator right before an instruction repeats.",
+    "approach": "Tracks visited instruction indices during execution to halt before repeating.",
+    "category": "Simulation",
+    "sampleInput": "nop +0\nacc +1\njmp +4\nacc +3\njmp -3\nacc -99\nacc +1\njmp -4\nacc +6"
+  },
+  "2020-10": {
+    "title": "Power Adapter Chain Builder",
+    "summary": "Orders power adapters from lowest to highest voltage rating and counts the 1-volt and 3-volt step gaps along the chain.",
+    "approach": "Sorts adapter ratings, computes consecutive differences, and tallies step counts with Counter.",
+    "category": "Logic & Math",
+    "sampleInput": "16\n10\n15\n5\n1\n11\n7\n19\n6\n12\n4"
+  }
+}

@@ -1,2 +1,23 @@
+# Advent of Code puzzle inputs (avoid publishing personal inputs)
 *.csv
 *.txt
+
+# Web showcase & Netlify
+web/node_modules/
+web/dist/
+web/public/generated/
+.netlify/
+*.tsbuildinfo
+.env*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs, archives & OS/IDE artifacts
+*.log
+*.zip
+.DS_Store
+Thumbs.db

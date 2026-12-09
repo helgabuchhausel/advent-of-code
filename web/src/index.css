@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-telemetry-bg: #051424;
+  --color-telemetry-card: #0d1c2d;
+  --color-telemetry-inner: #081523;
+  --color-telemetry-surface: #081726;
+  --color-telemetry-border: #1e293b;
+  --color-telemetry-magenta: #ec4899;
+  --color-telemetry-cyan: #06b6d4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #051424;
+    color: #f8fafc;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #051424;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(236, 72, 153, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 45%);
+  }
+}
+
+.text-gradient-telemetry {
+  background: linear-gradient(90deg, #ec4899 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.progress-gradient-telemetry {
+  background: linear-gradient(90deg, #ec4899 0%, #06b6d4 100%);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.35);
+}
+
+.card-hover-telemetry {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-hover-telemetry:hover {
+  border-color: #ec4899;
+  box-shadow:
+    0 0 24px -4px rgba(236, 72, 153, 0.35),
+    0 0 8px -2px rgba(236, 72, 153, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #051424;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
